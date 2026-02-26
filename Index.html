@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Travesso</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa") no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.80);
+}
+
+.main-title{
+    position:absolute;
+    top:20px;
+    width:100%;
+    text-align:center;
+    font-size:28px;
+    color:white;
+    letter-spacing:2px;
+    z-index:3;
+}
+
+.container{
+    position:relative;
+    width:95%;
+    max-width:1100px;
+    display:flex;
+    gap:15px;
+    z-index:2;
+}
+
+.column{
+    flex:1;
+    background:rgba(0,0,0,0.9);
+    border:1px solid #333;
+    border-radius:12px;
+    padding:15px;
+    transition:0.4s;
+    overflow:hidden;
+}
+
+.column h2{
+    text-align:center;
+    color:white;
+    margin-bottom:15px;
+}
+
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    margin:10px 0;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    background:#111;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#222;
+}
+
+.range{
+    width:100%;
+}
+
+.speed-value{
+    text-align:center;
+    color:white;
+    margin-top:5px;
+}
+
+.column.closed{
+    flex:0.3;
+    opacity:0.6;
+}
+
+.actions{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    z-index:3;
+}
+
+.actions button{
+    width:auto;
+    padding:12px 25px;
+    border:1px solid #444;
+}
+
+.notification{
+    position:absolute;
+    top:70px;
+    right:20px;
+    background:black;
+    color:white;
+    padding:15px 25px;
+    border-radius:8px;
+    border:1px solid #333;
+    opacity:0;
+    transform:translateY(-20px);
+    transition:0.4s;
+    z-index:5;
+}
+
+.notification.show{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="main-title">
+    Painel Travesso
+</div>
+
+<div class="notification" id="notify">
+Use resolução 4000x1830 DPI 669
+</div>
+
+<div class="container">
+
+    <div class="column" onclick="toggleColumn(this)">
+        <h2>Dark System</h2>
+
+        <div class="toggle">
+            <span>Otimização Avançada</span>
+            <input type="checkbox">
+        </div>
+
+        <div class="toggle">
+            <span>Estabilidade de Sistema</span>
+            <input type="checkbox">
+        </div>
+
+        <div class="toggle">
+            <span>Modo Performance</span>
+            <input type="checkbox">
+        </div>
+    </div>
+
+    <div class="column" onclick="toggleColumn(this)">
+        <h2>Performance</h2>
+
+        <button>Modo Normal</button>
+        <button>Modo Ultra</button>
+        <button>Modo Supreme</button>
+        <button>Modo Super</button>
+    </div>
+
+    <div class="column" onclick="toggleColumn(this)">
+        <h2>Velocidade</h2>
+
+        <input type="range" min="0" max="100" value="50" class="range" id="speedRange">
+        <div class="speed-value">Velocidade: <span id="speedValue">50</span></div>
+    </div>
+
+</div>
+
+<div class="actions">
+    <button onclick="limpeza()">Iniciar Limpeza e Otimização</button>
+    <button onclick="metodo()">Iniciar Método</button>
+</div>
+
+<script>
+function toggleColumn(col){
+    col.classList.toggle("closed");
+}
+
+const range = document.getElementById("speedRange");
+const value = document.getElementById("speedValue");
+
+range.addEventListener("input", ()=>{
+    value.textContent = range.value;
+});
+
+function limpeza(){
+    alert("Limpeza e otimização concluídas com sucesso!");
+}
+
+function metodo(){
+    const notify = document.getElementById("notify");
+    notify.classList.add("show");
+
+    setTimeout(()=>{
+        notify.classList.remove("show");
+    },3000);
+}
+</script>
+
+</body>
+  </html>
